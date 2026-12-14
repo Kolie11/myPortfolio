@@ -39,12 +39,12 @@ export const SectionHead = ({ index, id, title, text }: { index: number; id: str
   <div className="mb-12 sm:mb-16">
     <p className="mb-5 flex items-center gap-4 font-display text-sm font-medium text-muted tabular-nums">
       {String(index).padStart(2, '0')}
-      <span className="h-px w-10 bg-blue" aria-hidden="true" />
+      <span data-rule className="h-px w-10 bg-blue" aria-hidden="true" />
     </p>
-    <h2 id={id} className="text-4xl font-semibold tracking-tight sm:text-6xl">
+    <h2 id={id} data-reveal className="text-4xl font-semibold tracking-tight sm:text-6xl">
       {title}
     </h2>
-    {text && <p className="mt-5 max-w-2xl text-lg text-muted">{text}</p>}
+    {text && <p data-reveal className="mt-5 max-w-2xl text-lg text-muted">{text}</p>}
   </div>
 )
 

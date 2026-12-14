@@ -8,7 +8,7 @@ export const About = () => {
   return (
     <Section id="about">
       <div className="grid gap-14 lg:grid-cols-[2fr_3fr] lg:gap-20">
-        <figure className="mx-auto w-full max-w-sm lg:mx-0">
+        <figure data-reveal className="mx-auto w-full max-w-sm lg:mx-0">
           <img
             src={profile.sketch}
             alt=""
@@ -23,11 +23,13 @@ export const About = () => {
           <SectionHead index={1} id="about-title" title={t(aboutIntro.title)} />
           <div className="space-y-5 text-lg leading-relaxed">
             {about.map((paragraph) => (
-              <p key={paragraph.de}>{t(paragraph)}</p>
+              <p key={paragraph.de} data-reveal>
+                {t(paragraph)}
+              </p>
             ))}
           </div>
 
-          <dl className="mt-10 grid border-t border-line sm:grid-cols-2">
+          <dl data-reveal className="mt-10 grid border-t border-line sm:grid-cols-2">
             {aboutIntro.facts.map((fact) => (
               <div key={fact.label.de} className="border-b border-line py-4 sm:odd:pr-6">
                 <dt className="mb-1 text-sm text-muted">{t(fact.label)}</dt>
@@ -36,7 +38,7 @@ export const About = () => {
             ))}
           </dl>
 
-          <p className="mt-10 border-l-2 border-blue pl-5 text-muted">{t(aiNote)}</p>
+          <p data-reveal className="mt-10 border-l-2 border-blue pl-5 text-muted">{t(aiNote)}</p>
         </div>
       </div>
     </Section>

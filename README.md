@@ -72,3 +72,16 @@ public/
   portrait.jpg
   projects/         ← captures des projets
 ```
+
+## Animations (GSAP)
+
+Toutes les animations sont dans `src/motion/usePageMotion.ts` (et celle des cartes de projets dans `src/components/Projects.tsx`).
+Elles s'accrochent à des attributs posés dans les composants :
+
+- `data-reveal` : le bloc monte en fondu quand il arrive à l'écran. Ajoute-le à n'importe quel élément.
+- `data-rule` : un petit trait bleu qui se dessine.
+- `data-count="10"` : un chiffre qui compte jusqu'à sa valeur.
+- `data-clip` : une capture de projet qui se dévoile.
+
+Si quelqu'un a activé « réduire les animations » sur son appareil, rien ne bouge et tout s'affiche directement.
+La rangée d'outils qui défile se règle dans `src/index.css` (classe `.marquee`, vitesse `38s`).

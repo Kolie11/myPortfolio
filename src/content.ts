@@ -90,7 +90,7 @@ export const hero = {
 
 // Chiffres sous le titre (uniquement des faits vérifiables)
 export const stats: { value: string; label: T }[] = [
-  { value: '3', label: { de: 'Praxisstationen im Web', en: 'Web roles', fr: 'expériences web' } },
+  { value: '2', label: { de: 'Praxisstationen im Web', en: 'Web roles', fr: 'expériences web' } },
   { value: '10', label: { de: 'Projekte online', en: 'Projects online', fr: 'projets en ligne' } },
   { value: '3', label: { de: 'Sprachen', en: 'Languages', fr: 'langues' } },
 ]
@@ -155,47 +155,10 @@ export const caseStudies: CaseStudy[] = [
       fr: 'Une version complète du nouveau site, en ligne en aperçu.',
     },
     tech: ['React', 'JavaScript', 'CSS', 'Claude Code', 'Claude Design', 'Netlify'],
-    image: '',
+    image: '/projects/kaasen.jpg',
     links: [
       { label: { de: 'Entwurf ansehen', en: 'View draft', fr: 'Voir l’aperçu' }, url: 'https://kaasen-entwurf.netlify.app/' },
     ],
-  },
-  {
-    id: 'freelance',
-    title: {
-      de: 'Unternehmenswebsites Gestguinee & Exam224',
-      en: 'Company websites for Gestguinee & Exam224',
-      fr: 'Sites d’entreprise Gestguinee & Exam224',
-    },
-    role: { de: 'Freiberuflicher Frontend-Entwickler', en: 'Freelance frontend developer', fr: 'Développeur frontend freelance' },
-    period: '01/2024 – 12/2025',
-    summary: {
-      de: 'Mitwirkung an den Websites zweier Unternehmen – von Wireframes in Figma bis zur veröffentlichten Seite.',
-      en: 'Contributing to two companies’ websites – from Figma wireframes to the published site.',
-      fr: 'Participation aux sites de deux entreprises – des wireframes Figma jusqu’à la mise en ligne.',
-    },
-    problem: {
-      de: 'Beide Unternehmen brauchten eine professionelle, responsive Website.',
-      en: 'Both companies needed a professional, responsive website.',
-      fr: 'Les deux entreprises avaient besoin d’un site professionnel et responsive.',
-    },
-    approach: [
-      { de: 'Anforderungsanalyse direkt mit den Kunden', en: 'Gathering requirements directly with the clients', fr: 'Analyse des besoins directement avec les clients' },
-      { de: 'Wireframes und Prototypen in Figma', en: 'Wireframes and prototypes in Figma', fr: 'Wireframes et prototypes dans Figma' },
-      {
-        de: 'Umsetzung mit React und Tailwind CSS, Anbindung von REST-APIs',
-        en: 'Implementation with React and Tailwind CSS, connecting REST APIs',
-        fr: 'Développement avec React et Tailwind CSS, connexion d’API REST',
-      },
-    ],
-    result: {
-      de: 'Veröffentlichte Websites, die ich anschließend weiterentwickelt habe.',
-      en: 'Published websites that I continued to improve afterwards.',
-      fr: 'Des sites en ligne que j’ai continué à faire évoluer ensuite.',
-    },
-    tech: ['React', 'Tailwind CSS', 'Figma', 'REST-APIs', 'Netlify'],
-    image: '',
-    links: [],
   },
   {
     id: 'cambridge',
@@ -224,7 +187,7 @@ export const caseStudies: CaseStudy[] = [
       fr: 'Une application en ligne et utilisable. Prochaine étape : passage à TypeScript et Supabase.',
     },
     tech: ['React', 'JavaScript', 'CSS', 'Netlify'],
-    image: '',
+    image: '/projects/cambridge.jpg',
     links: [{ label: { de: 'Live ansehen', en: 'View live', fr: 'Voir en ligne' }, url: 'https://cambridge-rentals.netlify.app/' }],
   },
 ]
@@ -386,15 +349,6 @@ export const jobs: Job[] = [
         en: 'Code reviews and version control with Git in a team',
         fr: 'Revues de code et gestion de versions avec Git en équipe',
       },
-    ],
-  },
-  {
-    title: { de: 'Freiberuflicher Frontend-Entwickler', en: 'Freelance Frontend Developer', fr: 'Développeur frontend freelance' },
-    company: 'Gestguinee & Exam224',
-    period: '01/2024 – 12/2025',
-    points: [
-      { de: 'Unternehmenswebsites mit React und Tailwind CSS', en: 'Company websites with React and Tailwind CSS', fr: 'Sites d’entreprise avec React et Tailwind CSS' },
-      { de: 'Wireframes und Prototypen in Figma', en: 'Wireframes and prototypes in Figma', fr: 'Wireframes et prototypes dans Figma' },
     ],
   },
   {

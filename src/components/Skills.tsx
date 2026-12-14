@@ -16,7 +16,7 @@ export const Skills = () => {
 
       <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         {groups.map((group) => (
-          <div key={group.de}>
+          <div key={group.de} data-reveal>
             <h3 className="mb-4 border-b border-line pb-3 font-display text-lg font-semibold">{t(group)}</h3>
             <ul className="space-y-2.5">
               {inUse
@@ -29,7 +29,7 @@ export const Skills = () => {
         ))}
       </div>
 
-      <div className="mt-14 flex flex-col gap-4 rounded-[1.5rem] bg-surface p-6 sm:flex-row sm:items-center sm:gap-8">
+      <div data-reveal className="mt-14 flex flex-col gap-4 rounded-[1.5rem] bg-surface p-6 sm:flex-row sm:items-center sm:gap-8">
         <h3 className="flex shrink-0 items-center gap-3 font-display text-lg font-semibold">
           <span className="h-px w-8 bg-blue" aria-hidden="true" />
           {t(ui.learningNow)}

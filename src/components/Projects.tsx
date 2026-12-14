@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { projects, projectsIntro, ui } from '../content'
 import { useLang } from '../lang'
+import { EASE_OUT, MOTION_OK, gsap, useGSAP } from '../motion/gsap'
 import type { ProjectCategory } from '../types'
 import { ArrowUpRight, Container } from './ui'
 
@@ -12,6 +13,25 @@ export const Projects = () => {
   const { t } = useLang()
   const [filter, setFilter] = useState<Filter>('all')
   const visible = filter === 'all' ? projects : projects.filter((project) => project.category === filter)
+  const list = useRef<HTMLUListElement>(null)
+
+  // Les cartes arrivent en cascade, puis rejouent l'animation à chaque changement de filtre
+  useGSAP(
+    () => {
+      gsap.matchMedia().add(MOTION_OK, () => {
+        gsap.from('li[data-card]', {
+          y: 50,
+          autoAlpha: 0,
+          duration: 0.9,
+          ease: EASE_OUT,
+          stagger: 0.07,
+          scrollTrigger: { trigger: list.current, start: 'top 88%', once: true },
+        })
+      })
+    },
+    { scope: list, dependencies: [filter], revertOnUpdate: true },
+  )
+
   const filters: { id: Filter; label: string }[] = [{ id: 'all', label: t(ui.all) }, ...categories.map((c) => ({ id: c, label: c }))]
 
   return (
@@ -41,11 +61,11 @@ export const Projects = () => {
           </div>
         </div>
 
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul ref={list} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((project) => (
-            <li key={project.title.de} className="flex flex-col overflow-hidden rounded-[1.5rem] bg-surface">
+            <li key={project.title.de} data-card className="group/card flex flex-col overflow-hidden rounded-[1.5rem] bg-surface transition-[translate] duration-300 ease-out hover:-translate-y-1.5">
               <div className="m-2 grid aspect-[16/10] place-items-center overflow-hidden rounded-2xl bg-surface-2 p-3">
-                <img src={project.image} alt={t(project.title)} loading="lazy" className="max-h-full max-w-full object-contain" />
+                <img src={project.image} alt={t(project.title)} loading="lazy" className="max-h-full max-w-full object-contain transition-transform duration-500 ease-out group-hover/card:scale-105" />
               </div>
               <div className="flex flex-1 flex-col px-5 pt-3 pb-5">
                 <p className="mb-1 text-xs font-medium tracking-wide text-blue uppercase">{project.category}</p>

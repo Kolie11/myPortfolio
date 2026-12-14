@@ -3,16 +3,40 @@ import { useLang } from '../lang'
 import type { CaseStudy } from '../types'
 import { ArrowUpRight, Section, SectionHead } from './ui'
 
+// La capture du projet dans un cadre de navigateur
 const Visual = ({ study, index }: { study: CaseStudy; index: number }) => {
   const { t } = useLang()
-  if (study.image) {
-    return <img src={study.image} alt={t(study.title)} loading="lazy" className="aspect-[4/3] w-full rounded-2xl object-cover" />
-  }
-  // Tant qu'il n'y a pas de capture : un grand numéro sur fond gris
+  const host = study.links[0]?.url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+
   return (
-    <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-2xl bg-surface-2 p-6">
-      <span className="font-display text-[7rem] leading-none font-semibold text-line">0{index + 1}</span>
-      <span className="text-sm text-muted">{t(ui.imagePending)}</span>
+    <div data-clip className="overflow-hidden rounded-[1.5rem] border border-line bg-surface-2">
+      <div className="flex items-center gap-3 border-b border-line px-4 py-3" aria-hidden="true">
+        <span className="flex gap-1.5">
+          <span className="size-2.5 rounded-full bg-line" />
+          <span className="size-2.5 rounded-full bg-line" />
+          <span className="size-2.5 rounded-full bg-line" />
+        </span>
+        {host && <span className="truncate rounded-full bg-surface px-3 py-1 text-xs text-muted">{host}</span>}
+      </div>
+      {study.image ? (
+        <div className="overflow-hidden">
+          <img
+            src={study.image}
+            alt={t(study.title)}
+            loading="lazy"
+            width={1600}
+            height={640}
+            data-parallax
+            className="block aspect-[5/2] w-full object-cover object-top"
+          />
+        </div>
+      ) : (
+        // Tant qu'il n'y a pas de capture : un grand numéro sur fond gris
+        <div className="flex aspect-[5/2] flex-col justify-between p-6">
+          <span className="font-display text-[7rem] leading-none font-semibold text-line">0{index + 1}</span>
+          <span className="text-sm text-muted">{t(ui.imagePending)}</span>
+        </div>
+      )}
     </div>
   )
 }
@@ -21,10 +45,10 @@ const CaseStudyRow = ({ study, index }: { study: CaseStudy; index: number }) => 
   const { t } = useLang()
 
   return (
-    <article aria-labelledby={`case-${study.id}`} className="grid gap-10 rounded-[2rem] bg-surface p-5 sm:p-8 lg:grid-cols-[5fr_7fr] lg:gap-14 lg:p-10">
+    <article aria-labelledby={`case-${study.id}`} className="rounded-[2rem] bg-surface p-3 sm:p-4">
       <Visual study={study} index={index} />
 
-      <div className="flex flex-col">
+      <div data-reveal className="flex flex-col px-3 pt-8 pb-4 sm:px-6 lg:px-8 lg:pt-10">
         <p className="mb-3 text-sm text-muted">
           {t(study.role)}
           {study.period && <span> · {study.period}</span>}

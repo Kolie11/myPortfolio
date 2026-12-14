@@ -43,3 +43,10 @@ Rayons : boutons et pastilles `999px`, cartes `1.5–2rem`.
 - Contraste texte ≥ 4.5:1 dans les deux thèmes ; cibles tactiles ≥ 44 px.
 - Le menu se ferme avec Échap et rend le focus au bouton.
 - Animations limitées aux survols, désactivées avec `prefers-reduced-motion`.
+
+## Mouvement
+
+- Arrivée du haut de page : le portrait se dévoile de bas en haut, le nom monte ligne par ligne depuis un masque, le trait bleu se dessine, les chiffres comptent.
+- Au défilement : titres et blocs montent en fondu, les captures de projets se dévoilent, le titre de contact monte mot par mot, une fine barre bleue montre la progression.
+- Rangée d'outils en défilement continu, arrêtée au survol.
+- Courbes `expo.out`, durées 0,9 à 1,4 s. Tout est coupé avec `prefers-reduced-motion: reduce`.
