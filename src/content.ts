@@ -12,7 +12,7 @@ import type { CaseStudy, Job, Project, SkillRow, T } from './types'
 export const profile = {
   name: 'Fassou Mathias Kolie',
   initials: 'FK',
-  // Photo du haut de page (noir et blanc) et portrait au crayon (section À propos), dans /public
+  // Photo du haut de page et portrait au crayon (section À propos), dans /public
   photo: '/photo.jpg',
   sketch: '/portrait.jpg',
   role: {
@@ -80,7 +80,7 @@ export const ui = {
 export const hero = {
   greeting: { de: 'Hallo, ich bin', en: 'Hi, I am', fr: 'Bonjour, je suis' } satisfies T,
   // Le nom affiché en très grand, sur deux lignes
-  nameLines: ['Fassou', 'Kolie'],
+  nameLines: ['Fassou', 'Mathias', 'Kolie'],
   intro: {
     de: 'Ich gestalte Oberflächen in Figma und setze sie selbst sauber in React um. Masterstudent Mensch-Technik-Interaktion an der Hochschule Ruhr West, Bachelor in Elektronik (in Deutschland durch die ZAB anerkannt).',
     en: 'I design interfaces in Figma and build them myself in clean React code. Master’s student in Human-Technology Interaction at Hochschule Ruhr West, Bachelor in electronics (recognised in Germany by the ZAB).',

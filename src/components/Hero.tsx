@@ -6,14 +6,14 @@ const Portrait = () => {
   const { t } = useLang()
   return (
     <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-      <div className="overflow-hidden rounded-[2rem] bg-black dark:rounded-none dark:bg-transparent">
+      <div className="overflow-hidden rounded-[2rem] bg-surface-2">
         <img
           src={profile.photo}
           alt={`${profile.name} – ${t(profile.role)}`}
           width={720}
           height={900}
           fetchPriority="high"
-          className="block aspect-[4/5] w-full object-cover dark:[mask-image:radial-gradient(ellipse_75%_80%_at_55%_40%,black_55%,transparent_100%)]"
+          className="block aspect-[4/5] w-full object-cover"
         />
       </div>
     </div>
@@ -50,7 +50,7 @@ export const Hero = () => {
         <div className="grid min-h-[calc(100svh-5rem)] items-center gap-10 pt-6 pb-10 lg:grid-cols-[1.1fr_1fr] lg:gap-6 lg:pt-0">
           <div className="order-2 lg:order-1">
             <p className="mb-5 text-lg text-muted">{t(hero.greeting)}</p>
-            <h1 id="hero-title" className="mb-6 text-[clamp(3.5rem,11vw,8.5rem)] leading-[0.92] font-semibold tracking-tight">
+            <h1 id="hero-title" className="mb-6 text-[clamp(3rem,10vw,6.75rem)] leading-[0.95] font-semibold tracking-tight">
               {hero.nameLines.map((line, index) => (
                 <span key={line} className="block">
                   {line}

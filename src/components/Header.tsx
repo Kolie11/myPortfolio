@@ -127,11 +127,17 @@ export const Header = () => {
       </a>
       <Container className="flex h-16 items-center justify-between gap-4 sm:h-20">
         <a href="#top" className="flex min-h-11 items-center gap-3">
-          <span className="font-display text-xl font-semibold tracking-tight">
-            {profile.name.split(' ')[0]}
-            <span className="text-blue">.</span>
+          <span className="font-display text-lg font-semibold tracking-tight whitespace-nowrap sm:text-xl">
+            {/* Nom complet ; version courte sur les petits écrans */}
+            <span className="sm:hidden" aria-hidden="true">
+              F. M. Kolie
+            </span>
+            <span className="sr-only sm:not-sr-only">{profile.name}</span>
+            <span className="text-blue" aria-hidden="true">
+              .
+            </span>
           </span>
-          <span className="hidden items-center gap-2 text-xs text-muted sm:flex">
+          <span className="hidden items-center gap-2 text-xs text-muted md:flex">
             <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
             {t(ui.available)}
           </span>

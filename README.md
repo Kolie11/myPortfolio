@@ -42,7 +42,7 @@ Pour une étude de cas, mets la capture dans `public/projects/` et écris son ch
 
 **Ton CV :** remplace `public/Lebenslauf_Fassou_Kolie.pdf` par la nouvelle version, avec le même nom.
 
-**Tes photos :** `public/photo.jpg` (haut de page, noir et blanc) et `public/portrait.jpg` (dessin, section À propos).
+**Tes photos :** `public/photo.jpg` (haut de page) et `public/portrait.jpg` (dessin, section À propos).
 
 **Les couleurs et polices :** dans `src/index.css` (`@theme` = sombre, `[data-theme='light']` = clair).
 

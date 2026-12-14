@@ -2,11 +2,10 @@
 
 ## Idée directrice : un portrait éditorial en noir et blanc
 
-Inspiré des portfolios « portrait » sobres (grand nom, photo noir et blanc, index numéroté) :
+Inspiré des portfolios « portrait » sobres (grand nom, grande photo, index numéroté) :
 le visiteur voit d'abord **la personne et son nom**, puis le travail.
 
-- Mode sombre : fond noir pur, la photo (fond noir) se fond dans la page.
-- Mode clair : fond gris très clair, la photo est posée dans un grand cadre arrondi.
+- La photo est posée dans un grand cadre arrondi, sur fond noir (sombre) ou gris très clair (clair).
 - **Un seul accent : le bleu** (trait sous le rôle, numéros, bouton principal, focus). Tout le reste est noir, blanc, gris.
 - Index numéroté 01–05 à droite (grand écran) qui suit la section visible.
 - Menu plein écran avec les sections numérotées en grand.
@@ -35,7 +34,7 @@ Rayons : boutons et pastilles `999px`, cartes `1.5–2rem`.
 |---|---|
 | En-tête (statut, langues, thème, menu) + menu plein écran | `components/Header.tsx` |
 | Index latéral 01–05 | `components/SideIndex.tsx` |
-| Haut de page (nom, rôle, photo, chiffres, e-mail, réseaux, outils) | `components/Hero.tsx` |
+| Haut de page (nom complet, rôle, photo, chiffres, e-mail, réseaux, outils) | `components/Hero.tsx` |
 | Titre de section (numéro + trait bleu + titre) | `components/ui.tsx` → `SectionHead` |
 | Bouton (principal bleu / contour) | `components/ui.tsx` → `Button` |
 
