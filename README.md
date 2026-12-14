@@ -1,7 +1,7 @@
 # Portfolio – Fassou Mathias Kolie
 
 Portfolio en **React + TypeScript + Tailwind CSS** (Vite), en allemand, anglais et français, avec thème clair et sombre.
-Le concept visuel (« plan technique ») et les couleurs sont décrits dans [`DESIGN.md`](DESIGN.md).
+Le concept visuel et les couleurs sont décrits dans [`DESIGN.md`](DESIGN.md).
 
 ## Démarrer en local
 
@@ -26,25 +26,25 @@ Si tu oublies une langue, TypeScript affiche une erreur au build : c'est voulu, 
 
 | Quoi | Où, dans `src/content.ts` |
 |---|---|
-| Nom, e-mail, GitHub, LinkedIn, WhatsApp, date « Stand » | `profile` |
-| Titre, introduction, annotations autour du portrait | `hero` |
-| Le cartouche sous le haut de page | `titleBlock` |
+| Nom, e-mail, GitHub, LinkedIn, X, WhatsApp, photos | `profile` |
+| Haut de page : salutation, nom, introduction | `hero` |
+| Les chiffres et la rangée d'outils | `stats`, `toolbelt` |
 | Les 3 études de cas | `caseStudies` |
 | Les autres projets (avec captures) | `projects` |
-| La méthode de travail | `process`, `aiNote` |
+| La phrase sur l'IA | `aiNote` |
 | Parcours, formation | `jobs`, `education` |
-| Compétences (nomenclature) | `skills` |
-| À propos, contact | `about`, `contact` |
+| Compétences | `skills` |
+| À propos (texte et infos clés), contact | `about`, `aboutIntro`, `contact` |
 
 **Ajouter un projet :** mets la capture dans `public/projects/` puis copie un bloc `{ ... }` dans `projects`.
 Pour une étude de cas, mets la capture dans `public/projects/` et écris son chemin dans `image`
-(ex. `image: '/projects/kaasen.png'`). Tant que `image` est vide, des hachures s'affichent.
+(ex. `image: '/projects/kaasen.png'`). Tant que `image` est vide, un grand numéro s'affiche.
 
 **Ton CV :** remplace `public/Lebenslauf_Fassou_Kolie.pdf` par la nouvelle version, avec le même nom.
 
-**Ton portrait :** `public/portrait.jpg`.
+**Tes photos :** `public/photo.jpg` (haut de page, noir et blanc) et `public/portrait.jpg` (dessin, section À propos).
 
-**Les couleurs et polices :** dans `src/index.css` (`@theme` = clair, `[data-theme='dark']` = sombre).
+**Les couleurs et polices :** dans `src/index.css` (`@theme` = sombre, `[data-theme='light']` = clair).
 
 **L'ordre des sections :** dans `src/App.tsx`.
 
@@ -68,6 +68,7 @@ src/
   components/       ← une section par fichier
 public/
   Lebenslauf_Fassou_Kolie.pdf
+  photo.jpg
   portrait.jpg
   projects/         ← captures des projets
 ```

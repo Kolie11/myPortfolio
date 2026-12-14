@@ -1,6 +1,6 @@
 import { contact, profile, ui } from '../content'
 import { useLang } from '../lang'
-import { ArrowUpRight, Button, Container, Download, Section, SectionHead } from './ui'
+import { ArrowUpRight, Button, Container, Download, Section } from './ui'
 
 export const Contact = () => {
   const { t } = useLang()
@@ -9,57 +9,60 @@ export const Contact = () => {
     { label: 'LinkedIn', href: profile.linkedin },
     { label: 'GitHub', href: profile.github },
     { label: 'WhatsApp', href: profile.whatsapp },
+    { label: 'X', href: profile.x },
   ].filter((link) => link.href)
 
   return (
-    <Section id="contact">
-      <SectionHead index={7} id="contact-title" title={t(contact.title)} text={t(contact.text)} />
+    <Section id="contact" className="bg-surface">
+      <p className="mb-5 flex items-center gap-4 font-display text-sm font-medium text-muted">
+        05
+        <span className="h-px w-10 bg-blue" aria-hidden="true" />
+        {t(ui.nav.contact)}
+      </p>
+      <h2 id="contact-title" className="mb-6 text-5xl leading-[0.95] font-semibold tracking-tight sm:text-8xl">
+        {t(contact.title)}
+      </h2>
+      <p className="mb-12 max-w-xl text-lg text-muted">{t(contact.text)}</p>
 
       <a
         href={`mailto:${profile.email}`}
-        className="group mb-10 inline-flex max-w-full items-center gap-3 text-2xl font-semibold tracking-tight break-all text-blue underline decoration-1 underline-offset-8 hover:decoration-2 sm:text-5xl"
+        className="group mb-12 inline-flex max-w-full items-center gap-3 border-b-2 border-blue pb-2 font-display text-2xl font-medium break-all transition-colors duration-200 hover:text-blue sm:text-5xl"
       >
         {profile.email}
-        <ArrowUpRight className="size-6 shrink-0 transition-transform duration-200 group-hover:-translate-y-1 sm:size-9" />
+        <ArrowUpRight className="size-6 shrink-0 transition-transform duration-200 group-hover:rotate-45 sm:size-10" />
       </a>
 
-      <ul className="mb-10 grid border-t border-ink sm:grid-cols-3">
-        {links.map((link) => (
-          <li key={link.label} className="border-b border-line sm:border-r sm:last:border-r-0">
-            <a
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-              className="flex min-h-14 items-center justify-between px-1 py-4 font-medium transition-colors duration-200 hover:text-blue sm:px-4"
-            >
-              {link.label}
-              <ArrowUpRight />
-            </a>
-          </li>
-        ))}
-      </ul>
-
-      <Button href={profile.cv} download>
-        <Download />
-        {t(ui.downloadCv)}
-      </Button>
+      <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+        <ul className="flex flex-wrap items-center gap-1 text-muted">
+          {links.map((link, index) => (
+            <li key={link.label} className="flex items-center gap-1">
+              {index > 0 && <span aria-hidden="true">/</span>}
+              <a href={link.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 min-w-11 items-center justify-center px-2 transition-colors duration-200 hover:text-ink">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <Button href={profile.cv} download>
+          <Download />
+          {t(ui.downloadCv)}
+        </Button>
+      </div>
     </Section>
   )
 }
 
 const currentYear = new Date().getFullYear()
 
-// Pied de page façon cartouche
 export const Footer = () => {
   const { t } = useLang()
   return (
-    <footer className="border-t border-ink">
-      <Container className="grid gap-px py-0 text-sm sm:grid-cols-3">
-        <p className="py-5 font-medium">
+    <footer>
+      <Container className="flex flex-col gap-1 py-8 text-sm text-muted sm:flex-row sm:justify-between">
+        <p>
           © {currentYear} {profile.name}
         </p>
-        <p className="py-5 text-muted">{t(ui.footer)}</p>
-        <p className="py-5 font-mono text-xs text-muted sm:text-right">{t(ui.updated)} {profile.updated}</p>
+        <p>{t(ui.footer)}</p>
       </Container>
     </footer>
   )

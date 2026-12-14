@@ -2,28 +2,22 @@ import { education, jobs, ui } from '../content'
 import { useLang } from '../lang'
 import { Section, SectionHead } from './ui'
 
-const educationTitle = { de: 'Ausbildung', en: 'Education', fr: 'Formation' }
-
 export const Experience = () => {
   const { t } = useLang()
   return (
-    <Section id="experience" className="border-y border-line bg-surface/70">
-      <SectionHead index={4} id="experience-title" title={t(ui.nav.experience)} />
+    <Section id="experience" className="bg-surface">
+      <SectionHead index={3} id="experience-title" title={t(ui.nav.experience)} />
 
       <ol>
         {jobs.map((job) => (
-          <li key={job.company + job.period} className="grid gap-2 border-b border-line py-6 md:grid-cols-[12rem_1fr] md:gap-8">
-            <p className="font-mono text-sm text-blue tabular-nums">{job.period}</p>
+          <li key={job.company + job.period} className="grid gap-3 border-t border-line py-8 md:grid-cols-[14rem_1fr] md:gap-10">
+            <p className="text-sm text-muted tabular-nums">{job.period}</p>
             <div>
-              <h3 className="text-xl font-semibold">
-                {t(job.title)} <span className="font-normal text-muted">— {job.company}</span>
-              </h3>
-              <ul className="mt-2 space-y-1 text-[15px] leading-relaxed text-muted">
+              <h3 className="text-2xl font-semibold tracking-tight">{t(job.title)}</h3>
+              <p className="mb-3 text-blue">{job.company}</p>
+              <ul className="space-y-1.5 text-[15px] leading-relaxed text-muted">
                 {job.points.map((point) => (
-                  <li key={point.de} className="grid grid-cols-[1rem_1fr]">
-                    <span aria-hidden="true">–</span>
-                    {t(point)}
-                  </li>
+                  <li key={point.de}>{t(point)}</li>
                 ))}
               </ul>
             </div>
@@ -31,13 +25,14 @@ export const Experience = () => {
         ))}
       </ol>
 
-      <h3 className="mt-16 mb-4 font-mono text-xs tracking-wider text-muted uppercase">{t(educationTitle)}</h3>
-      <ol className="border-t border-ink">
+      <h3 className="mt-16 mb-6 font-display text-2xl font-semibold">{t(ui.education)}</h3>
+      <ol>
         {education.map((item) => (
-          <li key={item.school} className="grid gap-2 border-b border-line py-5 md:grid-cols-[12rem_1fr] md:gap-8">
-            <p className="font-mono text-sm text-muted tabular-nums">{t(item.period)}</p>
+          <li key={item.school} className="grid gap-2 border-t border-line py-6 md:grid-cols-[14rem_1fr] md:gap-10">
+            <p className="text-sm text-muted tabular-nums">{t(item.period)}</p>
             <p>
-              <span className="font-semibold">{t(item.title)}</span> <span className="text-muted">— {item.school}</span>
+              <span className="font-display text-lg font-semibold">{t(item.title)}</span>
+              <span className="block text-muted">{item.school}</span>
             </p>
           </li>
         ))}

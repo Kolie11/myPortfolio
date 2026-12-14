@@ -1,115 +1,112 @@
-import { hero, profile, titleBlock, ui } from '../content'
+import { hero, profile, stats, toolbelt, ui } from '../content'
 import { useLang } from '../lang'
-import { ArrowRight, Button, Container, Download } from './ui'
-
-// Repères de coupe aux quatre coins (comme sur un tirage technique)
-const CropMarks = () => (
-  <span aria-hidden="true">
-    <span className="absolute -top-3 -left-3 h-6 w-px bg-ink" />
-    <span className="absolute -top-3 -left-3 h-px w-6 bg-ink" />
-    <span className="absolute -top-3 -right-3 h-6 w-px bg-ink" />
-    <span className="absolute -top-3 -right-3 h-px w-6 bg-ink" />
-    <span className="absolute -bottom-3 -left-3 h-6 w-px bg-ink" />
-    <span className="absolute -bottom-3 -left-3 h-px w-6 bg-ink" />
-    <span className="absolute -right-3 -bottom-3 h-6 w-px bg-ink" />
-    <span className="absolute -right-3 -bottom-3 h-px w-6 bg-ink" />
-  </span>
-)
-
-// Positions verticales des annotations (en % de la hauteur du portrait)
-const calloutTops = ['14%', '36%', '58%', '80%']
+import { ArrowUpRight, Button, Container } from './ui'
 
 const Portrait = () => {
   const { t } = useLang()
   return (
-    <figure className="relative">
-      <div className="relative mx-auto max-w-[280px] sm:max-w-sm lg:mr-0 lg:ml-auto lg:max-w-[300px]">
-        <CropMarks />
+    <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+      <div className="overflow-hidden rounded-[2rem] bg-black dark:rounded-none dark:bg-transparent">
         <img
           src={profile.photo}
           alt={`${profile.name} – ${t(profile.role)}`}
           width={720}
-          height={990}
-          className="block w-full border border-line bg-white object-cover grayscale"
+          height={900}
+          fetchPriority="high"
+          className="block aspect-[4/5] w-full object-cover dark:[mask-image:radial-gradient(ellipse_75%_80%_at_55%_40%,black_55%,transparent_100%)]"
         />
-        {/* Annotations avec lignes de rappel (grand écran) */}
-        <ol className="pointer-events-none absolute inset-y-0 right-full hidden w-48 lg:block" aria-hidden="true">
-          {hero.callouts.map((callout, index) => (
-            <li key={callout.de} className="absolute right-0 flex w-full items-center" style={{ top: calloutTops[index] }}>
-              <span className="mr-2 min-w-0 flex-1 text-right font-mono text-xs leading-snug break-words hyphens-auto text-muted">{t(callout)}</span>
-              <span className="grid size-5 shrink-0 place-items-center rounded-full border border-blue font-mono text-[10px] text-blue">
-                {index + 1}
-              </span>
-              <span className="h-px w-10 bg-blue" />
-              <span className="-ml-1 size-2 rounded-full bg-blue" />
-            </li>
-          ))}
-        </ol>
       </div>
-      <figcaption className="mx-auto mt-5 max-w-sm font-mono text-xs text-muted lg:mr-0 lg:ml-auto lg:max-w-[300px]">
-        {/* Les mêmes annotations, lisibles par tous et visibles sur mobile */}
-        <ol className="space-y-1 lg:sr-only">
-          {hero.callouts.map((callout, index) => (
-            <li key={callout.de}>
-              <span className="text-blue">{index + 1}</span> — {t(callout)}
-            </li>
-          ))}
-        </ol>
-      </figcaption>
-    </figure>
+    </div>
   )
 }
 
-const TitleBlock = () => {
-  const { t } = useLang()
+const Socials = () => {
+  const links = [
+    { label: 'LinkedIn', href: profile.linkedin },
+    { label: 'GitHub', href: profile.github },
+    { label: 'X', href: profile.x },
+  ].filter((link) => link.href)
+
   return (
-    <dl className="mt-16 grid border-t border-l border-ink sm:grid-cols-2 lg:grid-cols-6">
-      {titleBlock.map((row, index) => (
-        <div key={row.label.de} className={`border-r border-b border-ink bg-bg p-4 ${index === 1 ? 'lg:col-span-2' : ''}`}>
-          <dt className="mb-1 font-mono text-[11px] tracking-wider text-muted uppercase">{t(row.label)}</dt>
-          <dd className="text-sm font-medium">{t(row.value)}</dd>
-        </div>
+    <ul className="flex items-center gap-1 text-sm text-muted">
+      {links.map((link, index) => (
+        <li key={link.label} className="flex items-center gap-1">
+          {index > 0 && <span aria-hidden="true">/</span>}
+          <a href={link.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 min-w-11 items-center justify-center px-2 transition-colors duration-200 hover:text-ink">
+            {link.label}
+          </a>
+        </li>
       ))}
-    </dl>
+    </ul>
   )
 }
 
 export const Hero = () => {
-  const { lang, t } = useLang()
-  const [before, highlight, after] = hero.headline[lang]
+  const { t } = useLang()
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="pt-14 pb-20 sm:pt-20">
+    <section id="top" aria-labelledby="hero-title" className="relative">
       <Container>
-        <p className="mb-8 font-mono text-xs tracking-wider text-muted uppercase">
-          <span className="text-blue">§ 00</span> — {t(hero.kicker)}
-        </p>
-        <div className="grid items-start gap-14 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
-          <div>
-            <p className="mb-4 font-medium">
-              {profile.name} <span className="text-muted">/ {t(profile.role)}</span>
-            </p>
-            <h1 id="hero-title" className="mb-8 text-[2.5rem] leading-[1.05] font-semibold tracking-tight sm:text-6xl">
-              {before}
-              <span className="text-blue underline decoration-2 underline-offset-[0.18em]">{highlight}</span>
-              {after}
+        <div className="grid min-h-[calc(100svh-5rem)] items-center gap-10 pt-6 pb-10 lg:grid-cols-[1.1fr_1fr] lg:gap-6 lg:pt-0">
+          <div className="order-2 lg:order-1">
+            <p className="mb-5 text-lg text-muted">{t(hero.greeting)}</p>
+            <h1 id="hero-title" className="mb-6 text-[clamp(3.5rem,11vw,8.5rem)] leading-[0.92] font-semibold tracking-tight">
+              {hero.nameLines.map((line, index) => (
+                <span key={line} className="block">
+                  {line}
+                  {index < hero.nameLines.length - 1 && ' '}
+                </span>
+              ))}
             </h1>
-            <p className="mb-10 max-w-xl text-lg leading-relaxed text-muted">{t(hero.intro)}</p>
+            <p className="mb-8 flex items-center gap-4 font-display text-xl font-medium sm:text-2xl">
+              <span className="h-0.5 w-12 shrink-0 bg-blue" aria-hidden="true" />
+              {t(profile.role)}
+            </p>
+            <p className="mb-10 max-w-lg text-[17px] leading-relaxed text-muted">{t(hero.intro)}</p>
             <div className="flex flex-wrap gap-3">
               <Button href="#work">
                 {t(ui.viewWork)}
-                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+                <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:rotate-45" />
               </Button>
-              <Button href={profile.cv} download variant="secondary">
-                <Download />
-                {t(ui.downloadCv)}
+              <Button href="#contact" variant="ghost">
+                {t(ui.contactMe)}
               </Button>
             </div>
+
+            <dl className="mt-12 flex flex-wrap gap-x-10 gap-y-6">
+              {stats.map((stat) => (
+                <div key={stat.label.de} className="flex flex-col-reverse">
+                  <dt className="text-sm text-muted">{t(stat.label)}</dt>
+                  <dd className="font-display text-4xl font-medium tracking-tight">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <Portrait />
+
+          <div className="order-1 lg:order-2">
+            <Portrait />
+          </div>
         </div>
-        <TitleBlock />
+
+        {/* Bas du haut de page : e-mail à gauche, réseaux à droite */}
+        <div className="flex flex-col gap-2 border-t border-line py-5 sm:flex-row sm:items-center sm:justify-between">
+          <a href={`mailto:${profile.email}`} className="inline-flex min-h-11 items-center text-sm text-muted transition-colors duration-200 hover:text-ink">
+            {profile.email}
+          </a>
+          <Socials />
+        </div>
       </Container>
+
+      {/* Rangée d'outils */}
+      <div className="border-y border-line">
+        <Container>
+          <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 py-7 font-display text-lg font-medium text-muted sm:justify-between sm:text-xl">
+            {toolbelt.map((tool) => (
+              <li key={tool}>{tool}</li>
+            ))}
+          </ul>
+        </Container>
+      </div>
     </section>
   )
 }

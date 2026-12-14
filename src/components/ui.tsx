@@ -10,12 +10,6 @@ export const ArrowUpRight = ({ className = 'size-4' }: IconProps) => (
   </svg>
 )
 
-export const ArrowRight = ({ className = 'size-4' }: IconProps) => (
-  <svg viewBox="0 0 24 24" {...stroke} className={className} aria-hidden="true">
-    <path d="M4 12h16m-6-6 6 6-6 6" />
-  </svg>
-)
-
 export const Download = ({ className = 'size-4' }: IconProps) => (
   <svg viewBox="0 0 24 24" {...stroke} className={className} aria-hidden="true">
     <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" />
@@ -36,28 +30,26 @@ export const Moon = ({ className = 'size-5' }: IconProps) => (
 )
 
 // ---------- Mise en page ----------
-
-// Conteneur de largeur fixe, avec marges latérales
 export const Container = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
-  <div className={`mx-auto w-full max-w-6xl px-4 sm:px-8 ${className}`}>{children}</div>
+  <div className={`mx-auto w-full max-w-6xl px-5 sm:px-10 ${className}`}>{children}</div>
 )
 
-// En-tête de section façon plan : "§ 01" + titre + trait plein
+// Titre de section : petit numéro, trait bleu, grand titre
 export const SectionHead = ({ index, id, title, text }: { index: number; id: string; title: string; text?: string }) => (
-  <div className="mb-10 sm:mb-14">
-    <div className="flex items-baseline gap-4 border-b-2 border-ink pb-3">
-      <span className="font-mono text-sm text-blue tabular-nums">§ {String(index).padStart(2, '0')}</span>
-      <h2 id={id} className="text-3xl font-semibold tracking-tight sm:text-5xl">
-        {title}
-      </h2>
-    </div>
-    {text && <p className="mt-4 max-w-2xl text-muted">{text}</p>}
+  <div className="mb-12 sm:mb-16">
+    <p className="mb-5 flex items-center gap-4 font-display text-sm font-medium text-muted tabular-nums">
+      {String(index).padStart(2, '0')}
+      <span className="h-px w-10 bg-blue" aria-hidden="true" />
+    </p>
+    <h2 id={id} className="text-4xl font-semibold tracking-tight sm:text-6xl">
+      {title}
+    </h2>
+    {text && <p className="mt-5 max-w-2xl text-lg text-muted">{text}</p>}
   </div>
 )
 
-// Section de page
 export const Section = ({ id, children, className = '' }: { id: string; children: ReactNode; className?: string }) => (
-  <section id={id} aria-labelledby={`${id}-title`} className={`py-20 sm:py-28 ${className}`}>
+  <section id={id} aria-labelledby={`${id}-title`} className={`py-24 sm:py-32 ${className}`}>
     <Container>{children}</Container>
   </section>
 )
@@ -66,7 +58,7 @@ export const Section = ({ id, children, className = '' }: { id: string; children
 type ButtonProps = {
   href: string
   children: ReactNode
-  variant?: 'primary' | 'secondary'
+  variant?: 'primary' | 'ghost'
   download?: boolean
   external?: boolean
 }
@@ -77,10 +69,10 @@ export const Button = ({ href, children, variant = 'primary', download, external
     download={download}
     target={external ? '_blank' : undefined}
     rel={external ? 'noreferrer' : undefined}
-    className={`group inline-flex min-h-12 items-center gap-3 border px-5 font-medium transition-colors duration-200 ${
+    className={`group inline-flex min-h-12 items-center gap-2.5 rounded-full px-6 text-[15px] font-medium transition-colors duration-200 ${
       variant === 'primary'
-        ? 'border-blue-fill bg-blue-fill text-on-blue hover:bg-transparent hover:text-blue'
-        : 'border-ink bg-bg text-ink hover:border-blue hover:text-blue'
+        ? 'bg-blue-fill text-on-blue hover:bg-ink hover:text-bg'
+        : 'border border-line text-ink hover:border-ink'
     }`}
   >
     {children}

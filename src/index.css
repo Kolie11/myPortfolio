@@ -1,62 +1,64 @@
-@import '@fontsource/ibm-plex-sans/400.css';
-@import '@fontsource/ibm-plex-sans/500.css';
-@import '@fontsource/ibm-plex-sans/600.css';
-@import '@fontsource/ibm-plex-sans/700.css';
-@import '@fontsource/ibm-plex-mono/400.css';
-@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/jost/400.css';
+@import '@fontsource/jost/500.css';
+@import '@fontsource/jost/600.css';
+@import '@fontsource/jost/700.css';
+@import '@fontsource-variable/inter';
 @import 'tailwindcss';
+
+/* `dark:` suit le thème choisi (attribut data-theme), pas seulement le réglage système */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /*
   Couleurs et polices du site (voir DESIGN.md).
-  Thème clair dans @theme, thème sombre dans [data-theme='dark'].
+  Noir, blanc, gris + un seul accent bleu.
+  Thème sombre dans @theme, thème clair dans [data-theme='light'].
 */
 @theme {
-  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Jost', 'Inter Variable', sans-serif;
 
-  --color-bg: #ffffff;
-  --color-surface: #f6f7f9;
-  --color-ink: #0b0c0e;
-  --color-muted: #5b616e;
-  --color-line: #d9dce2;
-  --color-grid: #eef0f4;
-  --color-blue: #1d4ed8;
-  --color-blue-fill: #1d4ed8;
+  /* Sombre */
+  --color-bg: #000000;
+  --color-surface: #0f0f11;
+  --color-surface-2: #18181b;
+  --color-ink: #f4f4f5;
+  --color-muted: #9d9da5;
+  --color-line: #27272b;
+  /* Bleu pour le texte et les traits (contraste ≥ 4.5:1 sur le fond) */
+  --color-blue: #6b97ff;
+  /* Bleu pour les fonds de bouton, avec texte blanc */
+  --color-blue-fill: #2563eb;
   --color-on-blue: #ffffff;
 }
 
-[data-theme='dark'] {
-  --color-bg: #0a0c10;
-  --color-surface: #11141a;
-  --color-ink: #eceef2;
-  --color-muted: #9aa1ad;
-  --color-line: #262b35;
-  --color-grid: #141821;
-  --color-blue: #7aa2ff;
-  --color-blue-fill: #2f5bea;
+[data-theme='light'] {
+  --color-bg: #f3f4f6;
+  --color-surface: #ffffff;
+  --color-surface-2: #e7e8ec;
+  --color-ink: #0b0b0c;
+  --color-muted: #5b5e67;
+  --color-line: #d8dae0;
+  --color-blue: #1d4ed8;
+  --color-blue-fill: #1d4ed8;
   --color-on-blue: #ffffff;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
   @apply bg-bg text-ink font-sans antialiased;
-  /* Papier millimétré : grille fine de 24 px */
-  background-image:
-    linear-gradient(var(--color-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-  background-size: 24px 24px;
-  transition: background-color 200ms ease, color 200ms ease;
+  transition: background-color 250ms ease, color 250ms ease;
 }
 
 h1,
 h2,
 h3 {
+  @apply font-display;
   text-wrap: balance;
 }
 
@@ -67,11 +69,7 @@ p {
 :focus-visible {
   outline: 2px solid var(--color-blue);
   outline-offset: 3px;
-}
-
-/* Hachures (emplacement d'image vide, comme une coupe en dessin technique) */
-.hatch {
-  background-image: repeating-linear-gradient(-45deg, var(--color-line) 0 1px, transparent 1px 10px);
+  border-radius: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -82,5 +80,6 @@ p {
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
   }
 }

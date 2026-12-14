@@ -1,26 +1,43 @@
-import { about, aboutIntro, titleBlock } from '../content'
+import { about, aboutIntro, aiNote, profile } from '../content'
 import { useLang } from '../lang'
 import { Section, SectionHead } from './ui'
 
 export const About = () => {
   const { t } = useLang()
-  const languages = titleBlock.find((row) => row.label.de === 'Sprachen')
 
   return (
-    <Section id="about" className="border-y border-line bg-surface/70">
-      <SectionHead index={6} id="about-title" title={t(aboutIntro.title)} />
-      <div className="grid gap-10 lg:grid-cols-[3fr_2fr]">
-        <div className="space-y-5 text-lg leading-relaxed">
-          {about.map((paragraph) => (
-            <p key={paragraph.de}>{t(paragraph)}</p>
-          ))}
-        </div>
-        {languages && (
-          <dl className="self-start border border-ink bg-bg p-5">
-            <dt className="mb-2 font-mono text-xs tracking-wider text-muted uppercase">{t(languages.label)}</dt>
-            <dd className="font-medium">{t(languages.value)}</dd>
+    <Section id="about">
+      <div className="grid gap-14 lg:grid-cols-[2fr_3fr] lg:gap-20">
+        <figure className="mx-auto w-full max-w-sm lg:mx-0">
+          <img
+            src={profile.sketch}
+            alt=""
+            loading="lazy"
+            width={720}
+            height={990}
+            className="block w-full rounded-[2rem] bg-white object-cover grayscale"
+          />
+        </figure>
+
+        <div>
+          <SectionHead index={1} id="about-title" title={t(aboutIntro.title)} />
+          <div className="space-y-5 text-lg leading-relaxed">
+            {about.map((paragraph) => (
+              <p key={paragraph.de}>{t(paragraph)}</p>
+            ))}
+          </div>
+
+          <dl className="mt-10 grid border-t border-line sm:grid-cols-2">
+            {aboutIntro.facts.map((fact) => (
+              <div key={fact.label.de} className="border-b border-line py-4 sm:odd:pr-6">
+                <dt className="mb-1 text-sm text-muted">{t(fact.label)}</dt>
+                <dd className="font-medium">{t(fact.value)}</dd>
+              </div>
+            ))}
           </dl>
-        )}
+
+          <p className="mt-10 border-l-2 border-blue pl-5 text-muted">{t(aiNote)}</p>
+        </div>
       </div>
     </Section>
   )

@@ -6,23 +6,26 @@
   Chaque texte existe en allemand (de), anglais (en) et français (fr).
   ============================================================
 */
-import type { CaseStudy, Job, Lang, Project, SkillRow, T } from './types'
+import type { CaseStudy, Job, Project, SkillRow, T } from './types'
 
 // ---------- Informations personnelles ----------
 export const profile = {
   name: 'Fassou Mathias Kolie',
   initials: 'FK',
-  // Portrait dans /public
-  photo: '/portrait.jpg',
+  // Photo du haut de page (noir et blanc) et portrait au crayon (section À propos), dans /public
+  photo: '/photo.jpg',
+  sketch: '/portrait.jpg',
   role: {
-    de: 'UX/UI-Design & Frontend-Entwicklung',
-    en: 'UX/UI Design & Frontend Development',
-    fr: 'Design UX/UI & développement frontend',
+    de: 'UX/UI-Designer & Frontend-Entwickler',
+    en: 'UX/UI Designer & Frontend Developer',
+    fr: 'Designer UX/UI & développeur frontend',
   } satisfies T,
   location: 'Gelsenkirchen, Ruhrgebiet',
   email: 'koliefassoumathias@gmail.com',
   github: 'https://github.com/Kolie11',
   linkedin: 'https://www.linkedin.com/in/fassou-mathias-kolie-2950a7155/',
+  // Laisse "" pour cacher X (Twitter)
+  x: 'https://x.com/KolieMathias',
   // Laisse "" pour cacher WhatsApp
   whatsapp: 'https://wa.me/491771694756',
   // Le CV se trouve dans /public. Remplace le fichier (même nom) pour le mettre à jour.
@@ -34,9 +37,9 @@ export const profile = {
 // ---------- Textes de l'interface ----------
 export const ui = {
   nav: {
+    about: { de: 'Über mich', en: 'About', fr: 'À propos' },
     work: { de: 'Projekte', en: 'Work', fr: 'Projets' },
-    process: { de: 'Arbeitsweise', en: 'Process', fr: 'Méthode' },
-    experience: { de: 'Werdegang', en: 'Experience', fr: 'Parcours' },
+    experience: { de: 'Erfahrung', en: 'Experience', fr: 'Expérience' },
     skills: { de: 'Kenntnisse', en: 'Skills', fr: 'Compétences' },
     contact: { de: 'Kontakt', en: 'Contact', fr: 'Contact' },
   },
@@ -45,6 +48,13 @@ export const ui = {
   themeToLight: { de: 'Helles Design aktivieren', en: 'Switch to light mode', fr: 'Passer en mode clair' },
   themeToDark: { de: 'Dunkles Design aktivieren', en: 'Switch to dark mode', fr: 'Passer en mode sombre' },
   viewWork: { de: 'Projekte ansehen', en: 'View my work', fr: 'Voir mes projets' },
+  contactMe: { de: 'Kontakt aufnehmen', en: 'Get in touch', fr: 'Me contacter' },
+  available: { de: 'Verfügbar für Arbeit', en: 'Available for work', fr: 'Disponible' },
+  menu: { de: 'Menü', en: 'Menu', fr: 'Menu' },
+  close: { de: 'Schließen', en: 'Close', fr: 'Fermer' },
+  sections: { de: 'Abschnitte', en: 'Sections', fr: 'Sections' },
+  education: { de: 'Ausbildung', en: 'Education', fr: 'Formation' },
+  learningNow: { de: 'Lerne ich gerade', en: 'Currently learning', fr: 'En apprentissage' },
   downloadCv: { de: 'Lebenslauf (PDF)', en: 'CV (PDF, German)', fr: 'CV (PDF, en allemand)' },
   problem: { de: 'Ausgangslage', en: 'Challenge', fr: 'Contexte' },
   approach: { de: 'Vorgehen', en: 'Approach', fr: 'Démarche' },
@@ -68,55 +78,25 @@ export const ui = {
 
 // ---------- Haut de page ----------
 export const hero = {
-  // Petite légende au-dessus du titre
-  kicker: {
-    de: 'Portfolio · Blatt 01',
-    en: 'Portfolio · Sheet 01',
-    fr: 'Portfolio · Planche 01',
-  } satisfies T,
-  // Le titre en trois morceaux : [début, partie soulignée en bleu, fin]
-  headline: {
-    de: ['Ich gestalte die ', 'Schnittstelle', ' zwischen Mensch und Technik – vom Entwurf in Figma bis zum Code in React.'],
-    en: ['I design the ', 'interface', ' between people and technology – from the Figma draft to the React code.'],
-    fr: ['Je conçois l’', 'interface', ' entre l’humain et la technologie – de la maquette Figma jusqu’au code React.'],
-  } satisfies Record<Lang, [string, string, string]>,
+  greeting: { de: 'Hallo, ich bin', en: 'Hi, I am', fr: 'Bonjour, je suis' } satisfies T,
+  // Le nom affiché en très grand, sur deux lignes
+  nameLines: ['Fassou', 'Kolie'],
   intro: {
-    de: 'Masterstudent Mensch-Technik-Interaktion an der Hochschule Ruhr West, ursprünglich Elektronikingenieur. Zuletzt habe ich als alleiniger Entwickler den Relaunch einer Unternehmenswebsite umgesetzt.',
-    en: 'Master’s student in Human-Technology Interaction at Hochschule Ruhr West, originally trained as an electronics engineer. Most recently, I rebuilt a company website as its sole developer.',
-    fr: 'Étudiant en Master Interaction humain-technologie à la Hochschule Ruhr West, ingénieur en électronique de formation. Dernièrement, j’ai refait seul le site d’une entreprise.',
+    de: 'Ich gestalte Oberflächen in Figma und setze sie selbst sauber in React um. Masterstudent Mensch-Technik-Interaktion an der Hochschule Ruhr West, Bachelor in Elektronik (in Deutschland durch die ZAB anerkannt).',
+    en: 'I design interfaces in Figma and build them myself in clean React code. Master’s student in Human-Technology Interaction at Hochschule Ruhr West, Bachelor in electronics (recognised in Germany by the ZAB).',
+    fr: 'Je conçois des interfaces dans Figma et je les développe moi-même proprement en React. Étudiant en Master Interaction humain-technologie à la Hochschule Ruhr West, licence en électronique (reconnue en Allemagne par la ZAB).',
   } satisfies T,
-  // Les annotations autour du portrait (comme des lignes de rappel sur un plan)
-  callouts: [
-    { de: 'M.Sc. Mensch-Technik-Interaktion', en: 'M.Sc. Human-Technology Interaction', fr: 'Master Interaction humain-technologie' },
-    { de: 'Figma · Prototyping', en: 'Figma · Prototyping', fr: 'Figma · Prototypage' },
-    { de: 'React · Tailwind CSS', en: 'React · Tailwind CSS', fr: 'React · Tailwind CSS' },
-    { de: 'Elektronikingenieur', en: 'Electronics engineer', fr: 'Ingénieur en électronique' },
-  ] satisfies T[],
 }
 
-// Le cartouche (tableau d'identification) sous le haut de page
-export const titleBlock: { label: T; value: T }[] = [
-  {
-    label: { de: 'Name', en: 'Name', fr: 'Nom' },
-    value: { de: 'Fassou Mathias Kolie', en: 'Fassou Mathias Kolie', fr: 'Fassou Mathias Kolie' },
-  },
-  {
-    label: { de: 'Suche', en: 'Looking for', fr: 'Recherche' },
-    value: { de: 'Werkstudentenstelle UX/UI · Frontend', en: 'Working student role · UX/UI · Frontend', fr: 'Poste de Werkstudent · UX/UI · Frontend' },
-  },
-  {
-    label: { de: 'Verfügbar', en: 'Available', fr: 'Disponible' },
-    value: { de: 'Ab sofort · bis 20 Std./Woche', en: 'Now · up to 20 h/week', fr: 'Dès maintenant · jusqu’à 20 h/semaine' },
-  },
-  {
-    label: { de: 'Ort', en: 'Location', fr: 'Lieu' },
-    value: { de: 'Ruhrgebiet oder remote', en: 'Ruhr area or remote', fr: 'Ruhr ou à distance' },
-  },
-  {
-    label: { de: 'Sprachen', en: 'Languages', fr: 'Langues' },
-    value: { de: 'DE C1 · EN C1 · FR Muttersprache', en: 'DE C1 · EN C1 · FR native', fr: 'DE C1 · EN C1 · FR maternelle' },
-  },
+// Chiffres sous le titre (uniquement des faits vérifiables)
+export const stats: { value: string; label: T }[] = [
+  { value: '3', label: { de: 'Praxisstationen im Web', en: 'Web roles', fr: 'expériences web' } },
+  { value: '10', label: { de: 'Projekte online', en: 'Projects online', fr: 'projets en ligne' } },
+  { value: '3', label: { de: 'Sprachen', en: 'Languages', fr: 'langues' } },
 ]
+
+// La rangée d'outils sous le haut de page
+export const toolbelt: string[] = ['Figma', 'React', 'JavaScript', 'Tailwind CSS', 'HTML & CSS', 'Git', 'Claude Code', 'Netlify']
 
 // ---------- Études de cas ----------
 export const workIntro = {
@@ -366,46 +346,6 @@ export const projects: Project[] = [
   },
 ]
 
-// ---------- Méthode (schéma de flux) ----------
-export const processIntro = {
-  title: { de: 'Wie ich arbeite', en: 'How I work', fr: 'Ma façon de travailler' } satisfies T,
-}
-
-export const process: { title: T; text: T }[] = [
-  {
-    title: { de: 'Verstehen', en: 'Understand', fr: 'Comprendre' },
-    text: {
-      de: 'Wer nutzt die Oberfläche, und was soll sie leisten?',
-      en: 'Who uses the interface, and what does it need to do?',
-      fr: 'Qui utilise l’interface, et que doit-elle permettre ?',
-    },
-  },
-  {
-    title: { de: 'Entwerfen', en: 'Design', fr: 'Concevoir' },
-    text: {
-      de: 'Wireframes und Prototypen in Figma machen Ideen früh testbar.',
-      en: 'Wireframes and prototypes in Figma make ideas testable early.',
-      fr: 'Wireframes et prototypes dans Figma rendent les idées testables tôt.',
-    },
-  },
-  {
-    title: { de: 'Entwickeln', en: 'Build', fr: 'Développer' },
-    text: {
-      de: 'Umsetzung in wiederverwendbare React-Komponenten, responsiv für alle Geräte.',
-      en: 'Building reusable React components, responsive on every device.',
-      fr: 'Réalisation en composants React réutilisables, responsive sur tous les écrans.',
-    },
-  },
-  {
-    title: { de: 'Prüfen', en: 'Review', fr: 'Vérifier' },
-    text: {
-      de: 'Code Reviews und Git – auch Code aus KI-Werkzeugen prüfe ich selbst.',
-      en: 'Code reviews and Git – I review code from AI tools myself too.',
-      fr: 'Revues de code et Git – je relis aussi moi-même le code des outils IA.',
-    },
-  },
-]
-
 export const aiNote: T = {
   de: 'Ich nutze Claude Code und Claude Design gezielt, um schneller zu arbeiten. Die Entscheidungen und die Prüfung des Codes bleiben bei mir.',
   en: 'I use Claude Code and Claude Design deliberately to work faster. The decisions and the code review stay with me.',
@@ -503,22 +443,7 @@ const g = {
 } satisfies Record<string, T>
 
 export const skillsIntro = {
-  title: { de: 'Stückliste', en: 'Bill of materials', fr: 'Nomenclature' } satisfies T,
-  text: {
-    de: 'Wie auf einem technischen Plan: alle Bauteile, mit denen ich arbeite.',
-    en: 'As on a technical drawing: every part I work with.',
-    fr: 'Comme sur un plan technique : toutes les pièces avec lesquelles je travaille.',
-  } satisfies T,
-  cols: {
-    pos: { de: 'Pos.', en: 'Item', fr: 'Rep.' },
-    name: { de: 'Bezeichnung', en: 'Part', fr: 'Désignation' },
-    group: { de: 'Gruppe', en: 'Group', fr: 'Groupe' },
-    status: { de: 'Status', en: 'Status', fr: 'Statut' },
-  },
-  status: {
-    use: { de: 'Im Einsatz', en: 'In use', fr: 'Utilisé' },
-    learn: { de: 'Lerne ich gerade', en: 'Learning now', fr: 'En apprentissage' },
-  },
+  title: { de: 'Kenntnisse', en: 'Skills', fr: 'Compétences' } satisfies T,
 }
 
 export const skills: SkillRow[] = [
@@ -541,6 +466,12 @@ export const skills: SkillRow[] = [
 // ---------- À propos ----------
 export const aboutIntro = {
   title: { de: 'Über mich', en: 'About me', fr: 'À propos' } satisfies T,
+  facts: [
+    { label: { de: 'Studium', en: 'Studies', fr: 'Études' }, value: { de: 'M.Sc. Mensch-Technik-Interaktion, Hochschule Ruhr West', en: 'M.Sc. Human-Technology Interaction, Hochschule Ruhr West', fr: 'Master Interaction humain-technologie, Hochschule Ruhr West' } },
+    { label: { de: 'Abschluss', en: 'Degree', fr: 'Diplôme' }, value: { de: 'Bachelor Elektronik, anerkannt durch die ZAB', en: 'Bachelor in electronics, recognised by the ZAB', fr: 'Licence en électronique, reconnue par la ZAB' } },
+    { label: { de: 'Sprachen', en: 'Languages', fr: 'Langues' }, value: { de: 'Deutsch C1 · Englisch C1 · Französisch', en: 'German C1 · English C1 · French', fr: 'Allemand C1 · Anglais C1 · Français' } },
+    { label: { de: 'Ort', en: 'Location', fr: 'Lieu' }, value: { de: 'Ruhrgebiet oder remote', en: 'Ruhr area or remote', fr: 'Ruhr ou à distance' } },
+  ] satisfies { label: T; value: T }[],
 }
 
 export const about: T[] = [
@@ -550,15 +481,15 @@ export const about: T[] = [
     fr: 'J’ai étudié l’électronique à Conakry (Guinée) et j’y ai travaillé comme technicien informatique. J’ai ensuite appris l’allemand jusqu’au niveau C1, et j’étudie aujourd’hui l’interaction humain-technologie à la Hochschule Ruhr West.',
   },
   {
-    de: 'Aus der Elektronik kenne ich Schaltpläne: Jedes Bauteil hat einen Zweck, nichts ist zufällig. So gehe ich auch an Oberflächen heran – vom Entwurf in Figma bis zur letzten Zeile Code.',
-    en: 'Electronics taught me to read circuit diagrams: every part has a purpose, nothing is accidental. That is how I approach interfaces too – from the Figma draft to the last line of code.',
-    fr: 'L’électronique m’a appris à lire des schémas : chaque composant a une raison d’être, rien n’est laissé au hasard. J’aborde les interfaces de la même façon – de la maquette Figma jusqu’à la dernière ligne de code.',
+    de: 'Ich schreibe sauberen Code, gestalte pixelgenaue Designs und mache Websites mit Animationen interaktiver. Neugierig und autodidaktisch – mein Ziel sind digitale Lösungen, die intuitiv, schnell und zugänglich sind.',
+    en: 'I write clean code, craft pixel-perfect designs and make websites more interactive with animation. Curious and self-taught – my goal is digital products that are intuitive, fast and accessible.',
+    fr: 'J’écris du code propre, je soigne les designs au pixel près et je rends les sites plus interactifs avec des animations. Curieux et autodidacte – mon objectif : des produits numériques intuitifs, rapides et accessibles.',
   },
 ]
 
 // ---------- Contact ----------
 export const contact = {
-  title: { de: 'Kontakt', en: 'Contact', fr: 'Contact' } satisfies T,
+  title: { de: 'Lassen Sie uns sprechen', en: 'Let’s talk', fr: 'Parlons-en' } satisfies T,
   text: {
     de: 'Ich suche eine Werkstudentenstelle im UX/UI-Design oder in der Frontend-Entwicklung – im Ruhrgebiet oder remote. Am schnellsten erreichen Sie mich per E-Mail.',
     en: 'I’m looking for a working student role in UX/UI design or frontend development – in the Ruhr area or remote. Email is the fastest way to reach me.',
